@@ -1,13 +1,13 @@
 import pandas as pd
 from matplotlib import pyplot as plt
 import os
-os.makedirs("generados",exist_ok=True)
+os.makedirs("generadoss",exist_ok=True)
 # Grafica de ejemplo
-eje_x = ["A", "B", "C", "D", "E"]
+eje_x = ["E", "D", "C", "B", "A"]
 eje_y = [2, 3, 5, 7, 11]
 fig, ax = plt.subplots()
 ax.bar(eje_x, eje_y, color="blue", label="Datos de ejemplo")
-fig.savefig("generados/grafica_ejemplo.png", bbox_inches="tight")
+fig.savefig("generadoss/grafica_ejemplo.png", bbox_inches="tight")
 plt.close(fig)  # Cerrar la figura para liberar memoria
 
 # Leer archivo Excel
@@ -31,7 +31,7 @@ while contador <= 5:
     ax.set_ylabel("Eje Y")
     ax.set_xticklabels(eje_x, rotation=45)
     ax.set_title(f"Gráfica de la Hoja {contador}")
-    fig.savefig(f"generados/grafica_barras_hoja_{contador}.png", bbox_inches="tight")
+    fig.savefig(f"generadoss/grafica_barras_hoja_{contador}.png", bbox_inches="tight")
     plt.close(fig)  # Cerrar la figura para liberar memoria
     # Crear la gráfica de pastel
     fig, ax = plt.subplots()
@@ -40,7 +40,7 @@ while contador <= 5:
         labels=eje_x,
     )
     ax.set_title(f"Gráfica de Pastel de la Hoja {contador}")
-    fig.savefig(f"generados/grafica_pastel_hoja_{contador}.png", bbox_inches="tight")
+    fig.savefig(f"generadoss/grafica_pastel_hoja_{contador}.png", bbox_inches="tight")
     plt.close(fig)  # Cerrar la figura para liberar memoria
     # Incrementar el contador
     contador = contador + 1
